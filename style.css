@@ -1,0 +1,66 @@
+* { box-sizing:border-box }
+:root { --ink:#46332c; --soft:#79645d; --line:#eadbd2; --rose:#b74060; --sky:#116984 }
+body { margin:0; color:var(--ink); background:#fff9f3; font:16px/1.45 'Segoe UI',system-ui,sans-serif }
+main { width:min(1170px,100%); margin:auto; padding:24px 24px 48px }
+[hidden] {display:none!important}
+button,input { font:inherit; color:inherit }
+button { cursor:pointer; padding:0; border:0; background:none }
+a { color:inherit; text-decoration:none }
+svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
+:focus-visible { outline:3px solid #1883a1; outline-offset:3px }
+header { display:flex; align-items:center; justify-content:space-between; border-radius:32px; padding:30px 44px; background:radial-gradient(ellipse at 87% 35%,#fff0d9,transparent 58%),#fbdfdf; overflow:hidden }
+.eyebrow { font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:1.8px; color:#874257; display:flex; gap:9px; align-items:center }
+h1 { font-size:clamp(46px,6vw,78px); margin:7px 0; line-height:1.1; letter-spacing:-.055em; font-weight:850 }
+h1 span { color:#ce5870 }
+header p { margin:8px 0 0; font-size:17px }
+.cover { display:flex; gap:16px; align-items:center; margin-right:4%; transform:rotate(6deg) }
+.cover img { display:block; width:150px; filter:drop-shadow(0 6px 0 #fff8f1) }
+i { color:#b75a5e; font-size:28px; font-style:normal; transform:translateY(-28px) }
+i:last-child { transform:translateY(24px) }
+.controls, .filters, label, .filters button, .go, .go b, nav { display:flex; align-items:center }
+.controls { margin-top:22px; gap:16px; justify-content:space-between; flex-wrap:wrap }
+.filters { gap:8px; flex-wrap:wrap }
+.filters button,label,#reset { gap:7px; padding:10px 17px; font-weight:600; font-size:14px; background:white; border:1px solid var(--line); border-radius:30px; min-height:44px }
+.filters [aria-pressed=true], #reset { background:var(--ink); color:#fff; border-color:var(--ink) }
+label { width:300px; padding:9px 16px; color:var(--soft) }
+label:focus-within { outline:2px solid var(--sky) }
+input { min-width:0; width:100%; outline:none!important; border:0; font-weight:400; background:none; color:var(--ink) }
+nav { gap:8px 20px; flex-wrap:wrap; margin:16px 3px; font-size:14px; color:#80574b; font-weight:600 }
+nav a:hover,footer a { text-decoration:underline; text-underline-offset:4px }
+section { scroll-margin-top:12px }
+h2 { font-size:24px; letter-spacing:-.6px; margin:26px 0 14px; line-height:1.2 }
+h2 span { vertical-align:middle; font-size:13px; letter-spacing:0; margin-left:6px; padding:3px 9px; border-radius:14px; color:#884059; background:#fae3e7 }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:15px }
+article { position:relative; min-width:0 }
+.card { height:100%; display:flex; flex-direction:column; padding:10px 10px 14px; background:#fff; border:1px solid var(--line); border-radius:22px; transition:box-shadow .16s,border-color .16s }
+.card:hover,.other a:hover,.filters button:hover { border-color:#c99581; box-shadow:0 6px 14px #905a4615 }
+.art { height:118px; display:flex; align-items:center; justify-content:space-evenly; gap:3px; padding:8px; background:#fdf3ed; border-radius:14px }
+article:nth-child(3n+2) .art { background:#f4f1fb }
+article:nth-child(3n) .art { background:#eef7f1 }
+.art img { width:31%; height:100%; object-fit:contain; min-width:0 }
+.art img:only-child { width:80% }
+h3 { font-size:17px; margin:14px 34px 3px 6px; line-height:1.2; overflow-wrap:anywhere }
+.sub { font-size:13px; color:var(--soft); margin:0 6px 16px }
+.go { margin:auto 6px 0; justify-content:space-between; font-size:14px; gap:5px }
+.go b { color:var(--sky); gap:6px; font-weight:650 }
+.go svg { width:15px; height:15px }
+.go small,.other small { color:var(--soft); font-size:12px }
+.star { display:grid; place-items:center; width:38px; height:38px; position:absolute; right:8px; top:133px; color:#996d69; border-radius:50% }
+.star:hover,.star[aria-pressed=true] { color:var(--rose); background:#fff0f2 }
+.star[aria-pressed=true] svg { fill:currentColor }
+#status,details p,footer { font-size:14px; color:var(--soft) }
+#empty { padding:34px 5px 50px; text-align:center }
+details { border-radius:18px; padding:18px 20px; background:#f4ebe3; margin-top:30px }
+summary { font-weight:700; cursor:pointer }
+.other { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:9px; margin-top:16px }
+.other a { padding:12px; background:#fff; border:1px solid var(--line); border-radius:13px; font-size:14px; overflow-wrap:anywhere }
+.other small { display:block }
+footer { margin-top:30px; max-width:860px }
+footer p { margin:8px 0 }
+@media (max-width:855px) { label {width:100%} input {font-size:16px} .cover {gap:4px; margin-right:0} header {padding:26px} }
+@media (max-width:600px) {
+  main {padding:12px 12px 32px} header {padding:22px 18px; border-radius:23px} header p {font-size:14px; max-width:180px} .eyebrow {font-size:10px; letter-spacing:1px; gap:5px} .cover img {width:23vw} i {display:none}
+  .controls {gap:10px; margin-top:14px} .filters {width:100%; gap:4px; justify-content:space-between} .filters button {padding:8px 9px; gap:4px; font-size:13px; min-height:40px} .filters svg {display:none}
+  nav {gap:6px 14px; font-size:13px} h2 {font-size:21px; margin-top:20px} .grid {grid-template-columns:1fr; gap:12px} .art {height:133px} .star {top:146px; width:42px; height:42px} .go {font-size:15px}
+}
+@media (max-width:370px) { .filters button {font-size:12px; padding:6px} .eyebrow {letter-spacing:.3px} }
